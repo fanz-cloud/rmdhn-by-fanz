@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ramadan Premium by fanz</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* RESET & DASAR */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #020617; color: #f8fafc; overflow-x: hidden; padding-bottom: 60px; 
+        }
+
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+        ::-webkit-scrollbar-thumb { background: #22d3ee; border-radius: 10px; }
+
+        /* BACKGROUND ORB */
+        .bg-orb { position: fixed; border-radius: 50%; filter: blur(100px); z-index: -1; animation: float 10s infinite alternate ease-in-out; }
+        .orb-1 { top: -10%; left: -10%; width: 300px; height: 300px; background: rgba(14, 165, 233, 0.3); }
+        .orb-2 { bottom: -10%; right: -10%; width: 400px; height: 400px; background: rgba(99, 102, 241, 0.2); }
+        @keyframes float { 0% { transform: translateY(0px) scale(1); } 100% { transform: translateY(30px) scale(1.1); } }
+
+        /* CONTAINER */
+        .container { max-width: 450px; margin: 0 auto; padding: 30px 20px; display: flex; flex-direction: column; gap: 24px; }
+
+        /* HEADER */
+        .text-center { text-align: center; }
+        .header-badge { display: inline-block; padding: 6px 16px; border-radius: 30px; border: 1px solid rgba(34, 211, 238, 0.3); background: rgba(34, 211, 238, 0.1); color: #22d3ee; font-size: 11px; font-weight: 800; letter-spacing: 2px; margin-bottom: 12px; }
+        .header-title { font-size: 42px; font-weight: 800; color: #22d3ee; letter-spacing: 1px; text-shadow: 0 0 15px rgba(34, 211, 238, 0.5), 0 0 30px rgba(34, 211, 238, 0.2); margin-bottom: 8px; }
+        .header-sub { font-size: 13px; color: #94a3b8; font-weight: 600; }
+
+        /* GLASS PANEL */
+        .glass-panel { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(34, 211, 238, 0.15); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); border-radius: 24px; padding: 24px; position: relative; overflow: hidden; }
+        .panel-top-line { position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(to right, #22d3ee, #6366f1); }
+        .panel-title { font-size: 12px; font-weight: 800; color: #cbd5e1; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .panel-title i { color: #22d3ee; font-size: 14px; }
+
+        /* COUNTDOWN GRID */
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+        .cd-box { background: rgba(15, 23, 42, 0.8); padding: 12px; border-radius: 16px; border: 1px solid rgba(51, 65, 85, 0.5); }
+        .cd-num { font-size: 22px; font-weight: 800; color: #22d3ee; text-shadow: 0 0 10px rgba(34, 211, 238, 0.5); }
+        .cd-lbl { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; margin-top: 4px; font-weight: bold; }
+
+        /* TRACKER IBADAH (FITUR BARU) */
+        .tracker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .track-item { display: flex; align-items: center; justify-content: space-between; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255,255,255,0.1); padding: 12px 15px; border-radius: 12px; cursor: pointer; transition: 0.3s; }
+        .track-item.checked-style { background: rgba(34, 211, 238, 0.15); border-color: #22d3ee; }
+        .track-item span { font-size: 12px; font-weight: 700; color: #cbd5e1; transition: 0.3s; }
+        .track-item.checked-style span { color: #22d3ee; }
+        .check-circle { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+        .track-item.checked-style .check-circle { background: #22d3ee; border-color: #22d3ee; box-shadow: 0 0 10px rgba(34, 211, 238, 0.5); }
+        .check-circle i { color: #020617; font-size: 10px; opacity: 0; transition: 0.3s; }
+        .track-item.checked-style .check-circle i { opacity: 1; }
+
+        /* KUMPULAN DOA (TAB MENU BARU) */
+        .doa-tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 20px; padding-bottom: 8px; }
+        .doa-tab { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; padding: 10px 16px; border-radius: 20px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; transition: 0.3s; }
+        .doa-tab.active { background: linear-gradient(45deg, #0ea5e9, #2563eb); border-color: #22d3ee; color: white; box-shadow: 0 0 10px rgba(34, 211, 238, 0.4); }
+        .doa-arab { font-size: 26px; font-weight: bold; line-height: 1.8; color: white; margin-bottom: 16px; direction: rtl; }
+        .doa-latin { font-size: 12px; font-style: italic; color: #67e8f9; margin-bottom: 12px; font-weight: 600; }
+        .doa-arti { font-size: 11px; color: #94a3b8; line-height: 1.6; }
+
+        /* BENTUK INPUT & TOMBOL */
+        .input-group { display: flex; gap: 8px; margin-bottom: 20px; }
+        .input-style { flex: 1; background: rgba(2, 6, 23, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); color: white; padding: 12px 16px; border-radius: 12px; font-size: 13px; outline: none; transition: 0.3s; }
+        .input-style:focus { border-color: #22d3ee; box-shadow: 0 0 10px rgba(34, 211, 238, 0.3); }
+        .btn-style { background: linear-gradient(45deg, #0ea5e9, #2563eb); color: white; border: none; padding: 0 20px; border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: 800; transition: 0.2s; box-shadow: 0 0 15px rgba(34, 211, 238, 0.3); }
+        .btn-style:active { transform: scale(0.95); }
+        
+        /* JADWAL SHOLAT */
+        .status-msg { font-size: 12px; color: #22d3ee; text-align: center; margin-bottom: 15px; font-weight: 600; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .jdwl-box { background: rgba(15, 23, 42, 0.6); padding: 12px 15px; border-radius: 12px; border: 1px solid rgba(30, 41, 59, 1); display: flex; justify-content: space-between; align-items: center; }
+        .jdwl-lbl { font-size: 11px; font-weight: 600; color: #cbd5e1; }
+        .jdwl-val { font-size: 13px; font-weight: 800; color: #22d3ee; text-shadow: 0 0 10px rgba(34, 211, 238, 0.3); }
+
+        /* AL-QUR'AN LIST & AUDIO */
+        .surah-container { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 5px; margin-bottom: 15px; }
+        .surah-item { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255,255,255,0.05); padding: 12px 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.2s; }
+        .surah-item:active { transform: scale(0.98); border-color: #22d3ee; background: rgba(34, 211, 238, 0.1); }
+        .audio-player-wrapper { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 15px; border: 1px solid rgba(34, 211, 238, 0.2); }
+        audio { width: 100%; height: 35px; outline: none; }
+
+        /* KALKULATOR ZAKAT */
+        .calc-result { background: rgba(34, 211, 238, 0.1); border: 1px dashed #22d3ee; padding: 15px; border-radius: 12px; text-align: center; margin-top: 15px; }
+        .calc-lbl { font-size: 10px; color: #94a3b8; text-transform: uppercase; font-weight: 800; letter-spacing: 1px; margin-bottom: 5px; }
+        .calc-val { font-size: 20px; font-weight: 800; color: #22d3ee; }
+
+        /* TASBIH DIGITAL */
+        .tasbih-wrap { position: relative; width: 150px; height: 150px; margin: 0 auto 20px; }
+        .tasbih-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(34, 211, 238, 0.1); border-top-color: #22d3ee; animation: spin 3s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .tasbih-btn { position: absolute; inset: 8px; border-radius: 50%; background: linear-gradient(135deg, #1e293b, #020617); border: 1px solid #22d3ee; box-shadow: 0 0 20px rgba(34, 211, 238, 0.3), inset 0 0 10px rgba(34, 211, 238, 0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: 0.1s; }
+        .tasbih-btn:active { transform: scale(0.95); box-shadow: 0 0 30px rgba(34, 211, 238, 0.5); }
+        .tasbih-num { font-size: 42px; font-weight: 800; color: #22d3ee; text-shadow: 0 0 15px rgba(34, 211, 238, 0.5); }
+        .tasbih-tap { font-size: 9px; color: rgba(34, 211, 238, 0.7); font-weight: 800; letter-spacing: 2px; margin-top: 5px; }
+        .reset-btn { background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); color: #fb7185; padding: 8px 20px; border-radius: 20px; font-size: 10px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div class="container">
+        <!-- HEADER -->
+        <header class="text-center">
+            <div class="header-badge"><i class="fas fa-moon"></i> Secure system by Fanzz</div>
+            <h1 class="header-title">MARHABAN RAMADAN</h1>
+            <p class="header-sub">1448 H / 2027 M</p>
+        </header>
+
+        <!-- COUNTDOWN -->
+        <div class="glass-panel">
+            <div class="panel-top-line"></div>
+            <div class="panel-title"><i class="fas fa-hourglass-half"></i> Menuju Ramadan</div>
+            <div class="grid-4">
+                <div class="cd-box"><div id="hari" class="cd-num">00</div><div class="cd-lbl">Hari</div></div>
+                <div class="cd-box"><div id="jam" class="cd-num">00</div><div class="cd-lbl">Jam</div></div>
+                <div class="cd-box"><div id="menit" class="cd-num">00</div><div class="cd-lbl">Menit</div></div>
+                <div class="cd-box"><div id="detik" class="cd-num">00</div><div class="cd-lbl">Detik</div></div>
+            </div>
+        </div>
+
+        <!-- FITUR BARU: TRACKER IBADAH HARIAN -->
+        <div class="glass-panel">
+            <div class="panel-title"><i class="fas fa-check-square"></i> Tracker Ibadah Hari Ini</div>
+            <p style="font-size: 10px; color: #94a3b8; text-align: center; margin-bottom: 15px;">Progress otomatis tereset setiap hari berganti.</p>
+            
+            <div class="tracker-grid">
+                <div class="track-item" id="lbl-puasa" onclick="toggleCheck('puasa')">
+                    <span>Puasa</span><div class="check-circle"><i class="fas fa-check"></i></div>
+                </div>
+                <div class="track-item" id="lbl-subuh" onclick="toggleCheck('subuh')">
+                    <span>Sholat Subuh</span><div class="check-circle"><i class="fas fa-check"></i></div>
+                </div>
+                <div class="track-item" id="lbl-dzuhur" onclick="toggleCheck('dzuhur')">
+                    <span>Sholat Dzuhur</span><div class="check-circle"><i class="fas fa-check"></i></div>
+                </div>
+                <div class="track-item" id="lbl-ashar" onclick="toggleCheck('ashar')">
+                    <span>Sholat Ashar</span><div class="check-circle"><i class="fas fa-check"></i></div>
+                </div>
+                <div class="track-item" id="lbl-maghrib" onclick="toggleCheck('maghrib')">
+                    <span>Sholat Maghrib</span><div class="check-circle"><i class="fas fa-check"></i></div>
+                </div>
+                <div class="track-item" id="lbl-isya" onclick="toggleCheck('isya')">
+                    <span>Sholat Isya</span><div class="check-circle"><i class="fas fa-check"></i></div>
+                </div>
+                <div class="track-item" id="lbl-tarawih" onclick="toggleCheck('tarawih')">
+                    <span>Sholat Tarawih</span><div class="check-circle"><i class="fas fa-check"></i></div>
+                </div>
+                <div class="track-item" id="lbl-tadarus" onclick="toggleCheck('tadarus')">
+                    <span>Tadarus Qur'an</span><div class="check-circle"><i class="fas fa-check"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FITUR UPDATE: KUMPULAN DOA & NIAT (TAB MENU) -->
+        <div class="glass-panel text-center">
+            <div class="panel-title"><i class="fas fa-book-open"></i> Kumpulan Doa & Niat</div>
+            
+            <!-- Tab Menu -->
+            <div class="doa-tabs">
+                <div class="doa-tab active" onclick="pilihDoa('buka', this)">Buka Puasa</div>
+                <div class="doa-tab" onclick="pilihDoa('niat_harian', this)">Niat Harian</div>
+                <div class="doa-tab" onclick="pilihDoa('niat_sebulan', this)">Niat Sebulan</div>
+                <div class="doa-tab" onclick="pilihDoa('tarawih', this)">Sholat Tarawih</div>
+                <div class="doa-tab" onclick="pilihDoa('witir', this)">Sholat Witir</div>
+            </div>
+
+            <!-- Konten Doa -->
+            <div id="doa-arab" class="doa-arab">اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</div>
+            <div id="doa-latin" class="doa-latin">"Allāhumma laka ṣumtu wa bika āmantu wa 'alā rizqika afṭartu."</div>
+            <div id="doa-arti" class="doa-arti">"Ya Allah, karena-Mu aku berpuasa, kepada-Mu aku beriman, dan dengan rezeki-Mu aku berbuka."</div>
+        </div>
+
+        <!-- AL-QUR'AN DIGITAL -->
+        <div class="glass-panel">
+            <div class="panel-title"><i class="fas fa-quran"></i> Al-Qur'an Digital</div>
+            <p style="font-size: 10px; color: #94a3b8; text-align: center; margin-bottom: 15px;">Klik nama Surah untuk memutar murottal</p>
+            
+            <div id="surah-container" class="surah-container">
+                <div style="text-align:center; color:#22d3ee; font-size:12px; padding:20px;"><i class="fas fa-spinner fa-spin"></i> Memuat Surah...</div>
+            </div>
+
+            <div class="audio-player-wrapper">
+                <div id="now-playing" style="font-size: 11px; color: #22d3ee; font-weight: 800; margin-bottom: 8px; text-align: center;">Pilih Surah untuk memutar</div>
+                <audio id="quran-audio" controls>Browser kamu tidak mendukung pemutar audio.</audio>
+            </div>
+        </div>
+
+        <!-- KALKULATOR ZAKAT PROFESI -->
+        <div class="glass-panel">
+            <div class="panel-title"><i class="fas fa-calculator"></i> Kalkulator Zakat</div>
+            <p style="font-size: 10px; color: #94a3b8; text-align: center; margin-bottom: 15px; line-height: 1.5;">Hitung zakat penghasilan bulananmu (2,5%).</p>
+            
+            <div class="input-group">
+                <input type="number" id="input-gaji" class="input-style" placeholder="Nominal gaji (Cth: 5000000)">
+                <button onclick="hitungZakat()" class="btn-style"><i class="fas fa-check"></i></button>
+            </div>
+
+            <div id="zakat-result" class="calc-result hidden">
+                <div class="calc-lbl">Zakat yang wajib dikeluarkan:</div>
+                <div id="hasil-zakat" class="calc-val">Rp 0</div>
+            </div>
+        </div>
+
+        <!-- JADWAL SHOLAT -->
+        <div class="glass-panel">
+            <div class="panel-title"><i class="fas fa-mosque"></i> Jadwal Sholat</div>
+            <div class="input-group">
+                <input type="text" id="cityInput" class="input-style" placeholder="Masukkan nama kota...">
+                <button onclick="getJadwal()" class="btn-style"><i class="fas fa-search"></i></button>
+            </div>
+            <div id="status-msg" class="status-msg hidden">Mencari data...</div>
+            <div id="jadwalResult" class="hidden">
+                <div style="text-align: center; font-size: 11px; color: #94a3b8; margin-bottom: 12px;" id="tanggal-sholat"></div>
+                <div class="grid-2">
+                    <div class="jdwl-box"><span class="jdwl-lbl">Imsak</span><span id="imsak" class="jdwl-val">--:--</span></div>
+                    <div class="jdwl-box"><span class="jdwl-lbl">Subuh</span><span id="subuh" class="jdwl-val">--:--</span></div>
+                    <div class="jdwl-box"><span class="jdwl-lbl">Dzuhur</span><span id="dzuhur" class="jdwl-val">--:--</span></div>
+                    <div class="jdwl-box"><span class="jdwl-lbl">Ashar</span><span id="ashar" class="jdwl-val">--:--</span></div>
+                    <div class="jdwl-box"><span class="jdwl-lbl">Maghrib</span><span id="maghrib" class="jdwl-val">--:--</span></div>
+                    <div class="jdwl-box"><span class="jdwl-lbl">Isya</span><span id="isya" class="jdwl-val">--:--</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TASBIH DIGITAL -->
+        <div class="glass-panel text-center">
+            <div class="panel-title"><i class="fas fa-fingerprint"></i> Tasbih Digital</div>
+            <p style="font-size: 10px; color: #64748b; margin-bottom: 20px;">SubhanAllah • Alhamdulillah • AllahuAkbar</p>
+            <div class="tasbih-wrap">
+                <div class="tasbih-ring"></div>
+                <div class="tasbih-btn" onclick="countTasbih()">
+                    <div id="tasbih-count" class="tasbih-num">0</div>
+                    <div class="tasbih-tap">TAP</div>
+                </div>
+            </div>
+            <button class="reset-btn" onclick="resetTasbih()"><i class="fas fa-undo"></i> RESET TASBIH</button>
+        </div>
+    </div>
+
+    <!-- SCRIPT JAVASCRIPT -->
+    <script>
+        // --- 1. COUNTDOWN RAMADAN ---
+        const targetDate = new Date("Mar 10, 2027 00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            if (distance > 0) {
+                document.getElementById("hari").innerText = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                document.getElementById("jam").innerText = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                document.getElementById("menit").innerText = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                document.getElementById("detik").innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+            }
+        }, 1000);
+
+        // --- 2. TRACKER IBADAH (LOCALSTORAGE) ---
+        const itemTracker = ['puasa', 'subuh', 'dzuhur', 'ashar', 'maghrib', 'isya', 'tarawih', 'tadarus'];
+        
+        function muatTracker() {
+            let hariIni = new Date().toDateString();
+            let savedDate = localStorage.getItem('tracker_tgl');
+            
+            // Jika hari berganti, reset semua centang
+            if (savedDate !== hariIni) {
+                itemTracker.forEach(id => localStorage.removeItem('chk_' + id));
+                localStorage.setItem('tracker_tgl', hariIni);
+            } else {
+                // Tampilkan centang jika sudah tersimpan
+                itemTracker.forEach(id => {
+                    if (localStorage.getItem('chk_' + id) === 'true') {
+                        document.getElementById('lbl-' + id).classList.add('checked-style');
+                    }
+                });
+            }
+        }
+        muatTracker(); // Jalankan saat web dibuka
+
+        function toggleCheck(id) {
+            let key = 'chk_' + id;
+            let statusSkrg = localStorage.getItem(key) === 'true';
+            let statusBaru = !statusSkrg; // Ubah nilai true/false
+            
+            localStorage.setItem(key, statusBaru);
+            
+            let elemen = document.getElementById('lbl-' + id);
+            if(statusBaru) {
+                elemen.classList.add('checked-style');
+            } else {
+                elemen.classList.remove('checked-style');
+            }
+        }
+
+        // --- 3. DATA KUMPULAN DOA (TAB MENU) ---
+        const dataDoa = {
+            'buka': {
+                arab: "اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ",
+                latin: '"Allāhumma laka ṣumtu wa bika āmantu wa \'alā rizqika afṭartu."',
+                arti: '"Ya Allah, karena-Mu aku berpuasa, kepada-Mu aku beriman, dan dengan rezeki-Mu aku berbuka."'
+            },
+            'niat_harian': {
+                arab: "نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هَذِهِ السَّنَةِ لِلَّهِ تَعَالَى",
+                latin: '"Nawaitu shauma ghadin \'an ada\'i fardhi syahri Ramadhana hadzihis sanati lillahi ta\'ala."',
+                arti: '"Aku niat berpuasa esok hari untuk menunaikan kewajiban puasa bulan Ramadan tahun ini karena Allah Ta\'ala."'
+            },
+            'niat_sebulan': {
+                arab: "نَوَيْتُ صَوْمَ شَهْرِ رَمَضَانَ كُلِّهِ لِلَّهِ تَعَالَى",
+                latin: '"Nawaitu shauma syahri Ramadhana kullihi lillahi ta\'ala."',
+                arti: '"Aku niat berpuasa selama satu bulan penuh di bulan Ramadan tahun ini karena Allah Ta\'ala."'
+            },
+            'tarawih': {
+                arab: "اُصَلِّى سُنَّةَ التَّرَاوِيْحِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ مَأْمُوْمًا ِللهِ تَعَالَى",
+                latin: '"Ushalli sunnatat tarawihi rak\'ataini mustaqbilal qiblati ma\'muman lillahi ta\'ala."',
+                arti: '"Aku niat sholat sunnah tarawih dua rakaat menghadap kiblat sebagai makmum karena Allah Ta\'ala."'
+            },
+            'witir': {
+                arab: "اُصَلِّى سُنَّةَ الْوِتْرِ رَكْعَةً مُسْتَقْبِلَ الْقِبْلَةِ اَدَاءً ِللهِ تَعَالَى",
+                latin: '"Ushalli sunnatal witri rak\'atan mustaqbilal qiblati ada\'an lillahi ta\'ala."',
+                arti: '"Aku niat sholat sunnah witir satu rakaat menghadap kiblat karena Allah Ta\'ala."'
+            }
+        };
+
+        function pilihDoa(kunci, elemen) {
+            // Hapus efek aktif dari semua tombol
+            document.querySelectorAll('.doa-tab').forEach(tab => tab.classList.remove('active'));
+            // Tambahkan efek aktif ke tombol yang diklik
+            elemen.classList.add('active');
+            
+            // Ganti isi teks doa
+            document.getElementById('doa-arab').innerText = dataDoa[kunci].arab;
+            document.getElementById('doa-latin').innerText = dataDoa[kunci].latin;
+            document.getElementById('doa-arti').innerText = dataDoa[kunci].arti;
+        }
+
+        // --- 4. AL-QUR'AN API ---
+        async function getSurah() {
+            try {
+                const res = await fetch('https://equran.id/api/v2/surat');
+                const data = await res.json();
+                let html = '';
+                
+                data.data.forEach(s => {
+                    const audioUrl = s.audioFull['05']; 
+                    html += `
+                    <div class="surah-item" onclick="playAudio('${audioUrl}', '${s.namaLatin}')">
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <div style="background: rgba(34,211,238,0.1); color: #22d3ee; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 11px; font-weight: 800;">${s.nomor}</div>
+                            <div>
+                                <div style="font-size:13px; font-weight:800; color:white">${s.namaLatin}</div>
+                                <div style="font-size:10px; color:#94a3b8">${s.arti} • ${s.jumlahAyat} Ayat</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-play-circle" style="color:#22d3ee; font-size:24px;"></i>
+                    </div>`;
+                });
+                document.getElementById('surah-container').innerHTML = html;
+            } catch (err) {
+                document.getElementById('surah-container').innerHTML = '<div style="color:#fb7185; font-size:12px; text-align:center;">Gagal memuat data.</div>';
+            }
+        }
+        getSurah();
+
+        function playAudio(url, title) {
+            const audio = document.getElementById('quran-audio');
+            document.getElementById('now-playing').innerHTML = `<i class="fas fa-volume-up"></i> Memutar: <b>Surah ${title}</b>`;
+            audio.src = url;
+            audio.play();
+        }
+
+        // --- 5. ZAKAT ---
+        function hitungZakat() {
+            const gaji = document.getElementById('input-gaji').value;
+            if (!gaji || gaji <= 0) return alert('Silakan masukkan nominal gaji yang benar!');
+            const zakat = gaji * 0.025;
+            document.getElementById('hasil-zakat').innerText = "Rp " + zakat.toLocaleString('id-ID');
+            document.getElementById('zakat-result').classList.remove('hidden');
+        }
+
+        // --- 6. TASBIH ---
+        let tasbihCounter = 0;
+        function countTasbih() {
+            tasbihCounter++;
+            document.getElementById("tasbih-count").innerText = tasbihCounter;
+            if (navigator.vibrate) navigator.vibrate(50);
+        }
+        function resetTasbih() {
+            tasbihCounter = 0;
+            document.getElementById("tasbih-count").innerText = tasbihCounter;
+        }
+
+        // --- 7. JADWAL SHOLAT API ---
+        async function getJadwal() {
+            const city = document.getElementById('cityInput').value.trim();
+            const statusMsg = document.getElementById('status-msg');
+            const resultBox = document.getElementById('jadwalResult');
+            
+            if(!city) { alert('Nama kota harus diisi ya!'); return; }
+            statusMsg.innerText = "Mencari data kota...";
+            statusMsg.classList.remove('hidden');
+            resultBox.classList.add('hidden');
+            
+            try {
+                const resCari = await fetch(`https://api.myquran.com/v2/sholat/kota/cari/${city}`);
+                const dataCari = await resCari.json();
+                
+                if(dataCari.status && dataCari.data.length > 0) {
+                    const cityId = dataCari.data[0].id;
+                    const cityName = dataCari.data[0].lokasi;
+                    
+                    const today = new Date();
+                    const year = today.getFullYear();
+                    const month = String(today.getMonth() + 1).padStart(2, '0');
+                    const date = String(today.getDate()).padStart(2, '0');
+                    
+                    statusMsg.innerText = "Mengambil jadwal...";
+                    const resJadwal = await fetch(`https://api.myquran.com/v2/sholat/jadwal/${cityId}/${year}/${month}/${date}`);
+                    const dataJadwal = await resJadwal.json();
+                    
+                    if(dataJadwal.status) {
+                        const j = dataJadwal.data.jadwal;
+                        document.getElementById('tanggal-sholat').innerHTML = `<i class="fas fa-calendar-alt"></i> ${j.tanggal} • <strong style="color:white">${cityName}</strong>`;
+                        document.getElementById('imsak').innerText = j.imsak;
+                        document.getElementById('subuh').innerText = j.subuh;
+                        document.getElementById('dzuhur').innerText = j.dzuhur;
+                        document.getElementById('ashar').innerText = j.ashar;
+                        document.getElementById('maghrib').innerText = j.maghrib;
+                        document.getElementById('isya').innerText = j.isya;
+                        
+                        statusMsg.classList.add('hidden');
+                        resultBox.classList.remove('hidden');
+                    }
+                } else {
+                    statusMsg.innerText = "❌ Kota tidak ditemukan. Coba nama lain.";
+                }
+            } catch (err) {
+                statusMsg.innerText = "❌ Gagal mengambil data. Periksa koneksi internet.";
+            }
+        }
+    </script>
+</body>
+</html>
